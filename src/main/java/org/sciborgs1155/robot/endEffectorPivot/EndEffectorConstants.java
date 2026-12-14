@@ -1,4 +1,4 @@
-package org.sciborgs1155.robot.endEffector;
+package org.sciborgs1155.robot.endEffectorPivot;
 
 import static edu.wpi.first.units.Units.Amps;
 

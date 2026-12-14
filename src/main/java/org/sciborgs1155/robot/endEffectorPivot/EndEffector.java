@@ -1,7 +1,7 @@
-package org.sciborgs1155.robot.endEffector;
+package org.sciborgs1155.robot.endEffectorPivot;
 
 import static edu.wpi.first.units.Units.Amps;
-import static org.sciborgs1155.robot.endEffector.EndEffectorConstants.*;
+import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorConstants.*;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.hardware.TalonFX;
