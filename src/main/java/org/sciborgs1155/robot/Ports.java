@@ -58,4 +58,10 @@ public final class Ports {
 
     private LEDs() {}
   }
+
+  public static final class Elevator {
+    // PLACEHOLDER PORTS
+    public static final int FRONT_LEADER = 2;
+    public static final int BACK_FOLLOWER = 3;
+  }
 }
