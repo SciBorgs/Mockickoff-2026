@@ -58,4 +58,8 @@ public final class Ports {
 
     private LEDs() {}
   }
+
+  public static final class EndEffector {
+    public static final int END_EFFECTOR_MOTOR = 21;
+  }
 }
