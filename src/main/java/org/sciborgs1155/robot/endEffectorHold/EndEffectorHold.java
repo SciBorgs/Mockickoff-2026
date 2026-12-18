@@ -1,7 +1,7 @@
-package org.sciborgs1155.robot.endEffectorPivot;
+package org.sciborgs1155.robot.endEffectorHold;
 
 import static edu.wpi.first.units.Units.Amps;
-import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorConstants.*;
+import static org.sciborgs1155.robot.endEffectorHold.EndEffectorHoldConstants.*;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.hardware.TalonFX;
@@ -13,17 +13,17 @@ import org.sciborgs1155.lib.SimpleMotor;
 import org.sciborgs1155.robot.Ports;
 import org.sciborgs1155.robot.Robot;
 
-public class EndEffector extends SubsystemBase implements AutoCloseable {
+public class EndEffectorHold extends SubsystemBase implements AutoCloseable {
 
   private final SimpleMotor hardware;
 
-  public EndEffector(SimpleMotor hardware) {
+  public EndEffectorHold(SimpleMotor hardware) {
     this.hardware = hardware;
-    setDefaultCommand(hold());
+    setDefaultCommand(stop());
   }
 
-  public static EndEffector create() {
-    return Robot.isReal() ? new EndEffector(realMotor()) : none();
+  public static EndEffectorHold create() {
+    return Robot.isReal() ? new EndEffectorHold(realMotor()) : none();
   }
 
   /**
@@ -42,8 +42,8 @@ public class EndEffector extends SubsystemBase implements AutoCloseable {
   /**
    * @return EndEffector without simple motors
    */
-  public static EndEffector none() {
-    return new EndEffector(SimpleMotor.none());
+  public static EndEffectorHold none() {
+    return new EndEffectorHold(SimpleMotor.none());
   }
 
   /**
@@ -62,21 +62,10 @@ public class EndEffector extends SubsystemBase implements AutoCloseable {
   }
 
   /**
-   * @return gently makes motors spin to hold on
+   * @return spins outward to outake
    */
-  public Command hold() {
-    return spin(END_EFFECTOR_HOLD_POWER);
-  }
-
-  /**
-   * @return spins outward to palce
-   */
-  public Command place() {
+  public Command outtake() {
     return spin(-END_EFFECTOR_GRAB_POWER);
-  }
-
-  public Command score() {
-    return spin(1);
   }
 
   /**
