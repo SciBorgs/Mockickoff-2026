@@ -1,6 +1,6 @@
 package org.sciborgs1155.robot.endEffectorPivot;
 
-import static edu.wpi.first.units.Units.Inches;
+import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.Radians;
 import static edu.wpi.first.units.Units.RadiansPerSecond;
 import static edu.wpi.first.units.Units.Seconds;
@@ -25,7 +25,7 @@ public class SimEndEffectorPivot implements EndEffectorPivotIO {
             DCMotor.getKrakenX44(1),
             GEARING,
             MOI,
-            LENGTH.in(Inches),
+            LENGTH.in(Meters),
             MIN_ANGLE.in(Radians),
             MAX_ANGLE.in(Radians),
             true,

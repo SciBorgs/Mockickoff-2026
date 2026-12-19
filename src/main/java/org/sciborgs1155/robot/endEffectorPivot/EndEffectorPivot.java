@@ -1,8 +1,8 @@
 package org.sciborgs1155.robot.endEffectorPivot;
 
-import static edu.wpi.first.units.Units.MetersPerSecond;
 import static edu.wpi.first.units.Units.Radians;
 import static edu.wpi.first.units.Units.RadiansPerSecond;
+import static edu.wpi.first.units.Units.RadiansPerSecondPerSecond;
 import static org.sciborgs1155.robot.Constants.*;
 import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.A;
 import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.D;
@@ -39,25 +39,25 @@ public class EndEffectorPivot extends SubsystemBase implements AutoCloseable {
           I,
           D,
           new Constraints(
-              MAX_VELOCTIY.in(MetersPerSecond), MAX_ACCEL.in(RadiansPerSecond))); // change later
+              MAX_VELOCTIY.in(RadiansPerSecond),
+              MAX_ACCEL.in(RadiansPerSecondPerSecond))); // change later
 
   private final ArmFeedforward ff = new ArmFeedforward(S, G, V, A);
 
   private final DoubleEntry tuningP = Tuning.entry("Robot/tuning/endeffector/tuningP", P);
-  private final DoubleEntry tuningI = Tuning.entry("Robot/tuning/endeffector/tuningP", I);
-  private final DoubleEntry tuningD = Tuning.entry("Robot/tuning/endeffector/tuningP", D);
-  private final DoubleEntry tuningS = Tuning.entry("Robot/tuning/endeffector/tuningP", S);
-  private final DoubleEntry tuningG = Tuning.entry("Robot/tuning/endeffector/tuningP", G);
-  private final DoubleEntry tuningV = Tuning.entry("Robot/tuning/endeffector/tuningP", V);
-  private final DoubleEntry tuningA = Tuning.entry("Robot/tuning/endeffector/tuningP", A);
+  private final DoubleEntry tuningI = Tuning.entry("Robot/tuning/endeffector/tuningI", I);
+  private final DoubleEntry tuningD = Tuning.entry("Robot/tuning/endeffector/tuningD", D);
+  private final DoubleEntry tuningS = Tuning.entry("Robot/tuning/endeffector/tuningS", S);
+  private final DoubleEntry tuningG = Tuning.entry("Robot/tuning/endeffector/tuningG", G);
+  private final DoubleEntry tuningV = Tuning.entry("Robot/tuning/endeffector/tuningV", V);
+  private final DoubleEntry tuningA = Tuning.entry("Robot/tuning/endeffector/tuningA", A);
 
   public EndEffectorPivot(EndEffectorPivotIO hardware) {
     this.hardware = hardware;
 
     pid.setTolerance(POSITION_TOLERANCE.in(Radians));
     pid.reset(0);
-    // SET DEFAULT COMMAND
-
+    setDefaultCommand(goTo(0));
   }
 
   public static EndEffectorPivot create() {
@@ -66,7 +66,7 @@ public class EndEffectorPivot extends SubsystemBase implements AutoCloseable {
   }
 
   public static EndEffectorPivot none() {
-    return new EndEffectorPivot(new NoEndEffecotrPivot());
+    return new EndEffectorPivot(new NoEndEffectorPivot());
   }
 
   public void update(double angle) {
@@ -76,12 +76,12 @@ public class EndEffectorPivot extends SubsystemBase implements AutoCloseable {
     hardware.setVoltage(pidVolts + feedForwardVolts);
   }
 
-  public Command goTo(double angle) {
-    return run(() -> update(angle)).withName("go to angle");
+  public Command goTo(DoubleSupplier angle) {
+    return run(() -> update(angle.getAsDouble())).withName("go to angle");
   }
 
-  public Command goTo(DoubleSupplier angle) {
-    return goTo(angle.getAsDouble());
+  public Command goTo(double angle) {
+    return goTo(() -> angle);
   }
 
   @Logged

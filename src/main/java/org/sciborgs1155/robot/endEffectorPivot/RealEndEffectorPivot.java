@@ -1,8 +1,6 @@
 package org.sciborgs1155.robot.endEffectorPivot;
 
 import static edu.wpi.first.units.Units.Amps;
-import static edu.wpi.first.units.Units.Radians;
-import static edu.wpi.first.units.Units.RadiansPerSecond;
 import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.*;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
@@ -19,7 +17,7 @@ public class RealEndEffectorPivot implements EndEffectorPivotIO {
   private final TalonFXConfiguration config;
 
   public RealEndEffectorPivot() {
-    motor = new TalonFX(EndEffector.END_EFFECTOR_WRIST);
+    motor = new TalonFX(EndEffector.END_EFFECTOR_PIVOT);
     config = new TalonFXConfiguration();
 
     config.CurrentLimits.StatorCurrentLimit = STATOR_LIMIT.in(Amps);
@@ -39,12 +37,12 @@ public class RealEndEffectorPivot implements EndEffectorPivotIO {
 
   @Override
   public Angle position() {
-    return Radians.of(motor.getPosition().getValue().in(Radians));
+    return motor.getPosition().getValue();
   }
 
   @Override
   public AngularVelocity velocity() {
-    return RadiansPerSecond.of(motor.getVelocity().getValue().in(RadiansPerSecond));
+    return motor.getVelocity().getValue();
   }
 
   @Override

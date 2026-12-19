@@ -6,7 +6,7 @@ import static edu.wpi.first.units.Units.RadiansPerSecond;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
 
-public class NoEndEffecotrPivot implements EndEffectorPivotIO {
+public class NoEndEffectorPivot implements EndEffectorPivotIO {
 
   @Override
   public void close() throws Exception {}
