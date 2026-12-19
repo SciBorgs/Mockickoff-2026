@@ -60,15 +60,24 @@ public class EndEffectorPivot extends SubsystemBase implements AutoCloseable {
     setDefaultCommand(goTo(0));
   }
 
+  /**
+   * @return new end effector subsystem
+   */
   public static EndEffectorPivot create() {
     return new EndEffectorPivot(
         Robot.isReal() ? new RealEndEffectorPivot() : new SimEndEffectorPivot());
   }
 
+  /**
+   * @return end effector with no interface
+   */
   public static EndEffectorPivot none() {
     return new EndEffectorPivot(new NoEndEffectorPivot());
   }
 
+  /**
+   * @param angle angle goal for end effector reach
+   */
   public void update(double angle) {
     double rads = MathUtil.clamp(angle, MIN_ANGLE.in(Radians), MAX_ANGLE.in(Radians));
     double pidVolts = pid.calculate(hardware.position().in(Radians), rads);
@@ -76,28 +85,49 @@ public class EndEffectorPivot extends SubsystemBase implements AutoCloseable {
     hardware.setVoltage(pidVolts + feedForwardVolts);
   }
 
+  /**
+   * @param angle angle goal for end effector to reach
+   * @return Command to go to desired angle
+   */
   public Command goTo(DoubleSupplier angle) {
     return run(() -> update(angle.getAsDouble())).withName("go to angle");
   }
 
+  /**
+   * @param angle goal for end effector
+   * @return goTo command
+   */
   public Command goTo(double angle) {
     return goTo(() -> angle);
   }
 
+  /**
+   * @return position
+   */
   @Logged
   public double position() {
     return hardware.position().in(Radians);
   }
 
+  /**
+   * @return velocity
+   */
   @Logged
   public double velocity() {
     return hardware.velocity().in(RadiansPerSecond);
   }
 
+  /**
+   * @param angle desired angle
+   * @return boolean value depending if end effector is at position
+   */
   public boolean atPosition(double angle) {
     return Math.abs(angle - position()) < POSITION_TOLERANCE.in(Radians);
   }
 
+  /**
+   * @return boolean value depending if at goal
+   */
   @Logged
   public boolean atGoal() {
     return pid.atGoal();

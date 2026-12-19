@@ -19,7 +19,7 @@ public class EndEffectorHold extends SubsystemBase implements AutoCloseable {
 
   public EndEffectorHold(SimpleMotor hardware) {
     this.hardware = hardware;
-    setDefaultCommand(stop());
+    setDefaultCommand(hold());
   }
 
   public static EndEffectorHold create() {
@@ -58,14 +58,14 @@ public class EndEffectorHold extends SubsystemBase implements AutoCloseable {
    * @return makes motors spin to grab intake
    */
   public Command grab() {
-    return spin(END_EFFECTOR_GRAB_POWER);
+    return spin(END_EFFECTOR_GRAB_POWER).withName("grab");
   }
 
   /**
-   * @return spins outward to outake
+   * @return spins outward to outtake
    */
   public Command outtake() {
-    return spin(-END_EFFECTOR_GRAB_POWER);
+    return spin(-END_EFFECTOR_GRAB_POWER).withName("outtake");
   }
 
   /**
@@ -73,6 +73,13 @@ public class EndEffectorHold extends SubsystemBase implements AutoCloseable {
    */
   public Command stop() {
     return spin(0);
+  }
+
+  /**
+   * @return spins gently to hold
+   */
+  public Command hold() {
+    return spin(END_EFFECTOR_HOLD_POWER).withName("hold");
   }
 
   /** closes hardware */
