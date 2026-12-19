@@ -60,6 +60,7 @@ public final class Ports {
   }
 
   public static final class EndEffector {
-    public static final int END_EFFECTOR_MOTOR = 21;
+    public static final int END_EFFECTOR_HOLD = 21;
+    public static final int END_EFFECTOR_WRIST = 22;
   }
 }

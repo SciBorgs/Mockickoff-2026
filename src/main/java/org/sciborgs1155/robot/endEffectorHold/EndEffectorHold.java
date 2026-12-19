@@ -30,7 +30,7 @@ public class EndEffectorHold extends SubsystemBase implements AutoCloseable {
    * @return Simple Motors
    */
   public static SimpleMotor realMotor() {
-    final TalonFX motor = new TalonFX(Ports.EndEffector.END_EFFECTOR_MOTOR);
+    final TalonFX motor = new TalonFX(Ports.EndEffector.END_EFFECTOR_HOLD);
     TalonFXConfiguration config = new TalonFXConfiguration();
     config.CurrentLimits.SupplyCurrentLimit = CURRENT_LIMIT.in(Amps);
     config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
