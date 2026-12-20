@@ -29,7 +29,7 @@ public class SimWheel implements WheelIO{
     }
 
     @Override
-    public double voltage() {
+    public double velocity() {
         return flywheelSim.getAngularVelocityRadPerSec();
     }
     

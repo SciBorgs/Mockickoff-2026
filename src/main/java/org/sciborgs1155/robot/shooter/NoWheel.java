@@ -1,7 +1,6 @@
 package org.sciborgs1155.robot.shooter;
 
 public class NoWheel implements WheelIO{
-
     @Override
     public void close() throws Exception{}
 
@@ -9,7 +8,7 @@ public class NoWheel implements WheelIO{
     public void setVoltage(double voltage) {}
 
     @Override
-    public double voltage() {
+    public double velocity() {
         return 0;
     }
 

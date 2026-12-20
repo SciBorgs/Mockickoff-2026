@@ -4,5 +4,5 @@ public interface WheelIO extends AutoCloseable{
     
     void setVoltage(double voltage);
     
-    double voltage();
+    double velocity();
 }

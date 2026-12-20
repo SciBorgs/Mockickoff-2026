@@ -60,7 +60,7 @@ public class RealWheel implements WheelIO{
     }
 
     @Override
-    public double voltage() {
+    public double velocity() {
         return leader.getVelocity().getValue().in(RadiansPerSecond);
     }
     
