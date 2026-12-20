@@ -58,4 +58,10 @@ public final class Ports {
 
     private LEDs() {}
   }
+
+  public static final class Shooter {
+    public static final int LEADER = 21;
+    public static final int FOLLOWER = 22;
+
+  }
 }
