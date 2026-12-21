@@ -23,6 +23,7 @@ import edu.wpi.first.math.controller.ArmFeedforward;
 import edu.wpi.first.math.controller.ProfiledPIDController;
 import edu.wpi.first.math.trajectory.TrapezoidProfile.Constraints;
 import edu.wpi.first.networktables.DoubleEntry;
+import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import java.util.Optional;
@@ -57,7 +58,7 @@ public class EndEffectorPivot extends SubsystemBase implements AutoCloseable {
 
     pid.setTolerance(POSITION_TOLERANCE.in(Radians));
     pid.reset(0);
-    setDefaultCommand(goTo(0));
+    setDefaultCommand(goTo(() -> 0));
   }
 
   /**
@@ -97,8 +98,8 @@ public class EndEffectorPivot extends SubsystemBase implements AutoCloseable {
    * @param angle goal for end effector
    * @return goTo command
    */
-  public Command goTo(double angle) {
-    return goTo(() -> angle);
+  public Command goTo(Angle angle) {
+    return goTo(() -> angle.in(Radians));
   }
 
   /**
