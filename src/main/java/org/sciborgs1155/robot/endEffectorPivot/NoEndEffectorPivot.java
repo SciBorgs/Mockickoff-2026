@@ -1,4 +1,4 @@
-package org.sciborgs1155.robot.endEffectorPivot;
+package org.sciborgs1155.robot.endeffectorpivot;
 
 import static edu.wpi.first.units.Units.Radians;
 import static edu.wpi.first.units.Units.RadiansPerSecond;

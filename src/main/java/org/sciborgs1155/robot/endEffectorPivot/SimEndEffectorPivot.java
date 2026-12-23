@@ -1,15 +1,15 @@
-package org.sciborgs1155.robot.endEffectorPivot;
+package org.sciborgs1155.robot.endeffectorpivot;
 
 import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.Radians;
 import static edu.wpi.first.units.Units.RadiansPerSecond;
 import static edu.wpi.first.units.Units.Seconds;
 import static org.sciborgs1155.robot.Constants.PERIOD;
-import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.GEARING;
-import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.LENGTH;
-import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.MAX_ANGLE;
-import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.MIN_ANGLE;
-import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.MOI;
+import static org.sciborgs1155.robot.endeffectorpivot.EndEffectorPivotConstants.GEARING;
+import static org.sciborgs1155.robot.endeffectorpivot.EndEffectorPivotConstants.LENGTH;
+import static org.sciborgs1155.robot.endeffectorpivot.EndEffectorPivotConstants.MAX_ANGLE;
+import static org.sciborgs1155.robot.endeffectorpivot.EndEffectorPivotConstants.MIN_ANGLE;
+import static org.sciborgs1155.robot.endeffectorpivot.EndEffectorPivotConstants.MOI;
 
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.units.measure.Angle;
@@ -19,6 +19,7 @@ import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim;
 public class SimEndEffectorPivot implements EndEffectorPivotIO {
   private final SingleJointedArmSim sim;
 
+  /** Creates a sim arm */
   public SimEndEffectorPivot() {
     sim =
         new SingleJointedArmSim(

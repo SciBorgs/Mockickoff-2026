@@ -1,7 +1,7 @@
-package org.sciborgs1155.robot.endEffectorPivot;
+package org.sciborgs1155.robot.endeffectorpivot;
 
 import static edu.wpi.first.units.Units.Amps;
-import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.*;
+import static org.sciborgs1155.robot.endeffectorpivot.EndEffectorPivotConstants.*;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.hardware.TalonFX;
@@ -16,6 +16,7 @@ public class RealEndEffectorPivot implements EndEffectorPivotIO {
   private final TalonFX motor;
   private final TalonFXConfiguration config;
 
+  /** Motor Configurations */
   public RealEndEffectorPivot() {
     motor = new TalonFX(EndEffector.END_EFFECTOR_PIVOT);
     config = new TalonFXConfiguration();

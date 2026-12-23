@@ -1,4 +1,4 @@
-package org.sciborgs1155.robot.endEffectorPivot;
+package org.sciborgs1155.robot.endeffectorpivot;
 
 import static edu.wpi.first.units.Units.Amps;
 import static edu.wpi.first.units.Units.Degrees;
@@ -13,7 +13,7 @@ import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Distance;
 
-public class EndEffectorPivotConstants {
+public final class EndEffectorPivotConstants {
 
   /** Change all */
   public static final Current STATOR_LIMIT = Amps.of(30); // check
@@ -37,5 +37,7 @@ public class EndEffectorPivotConstants {
   public static final Angle POSITION_TOLERANCE = Radians.of(0.1);
 
   public static final AngularAcceleration MAX_ACCEL = RadiansPerSecondPerSecond.of(12);
-  public static final AngularVelocity MAX_VELOCITY = RadiansPerSecond.of(12.0);
+  public static final AngularVelocity MAX_VELOCITY = RadiansPerSecond.of(8);
+
+  private EndEffectorPivotConstants() {}
 }

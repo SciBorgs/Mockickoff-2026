@@ -1,7 +1,7 @@
-package org.sciborgs1155.robot.endEffectorHold;
+package org.sciborgs1155.robot.endeffectorhold;
 
 import static edu.wpi.first.units.Units.Amps;
-import static org.sciborgs1155.robot.endEffectorHold.EndEffectorHoldConstants.*;
+import static org.sciborgs1155.robot.endeffectorhold.EndEffectorHoldConstants.*;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.hardware.TalonFX;
@@ -17,11 +17,13 @@ public class EndEffectorHold extends SubsystemBase implements AutoCloseable {
 
   private final SimpleMotor hardware;
 
+  /** Constructor */
   public EndEffectorHold(SimpleMotor hardware) {
     this.hardware = hardware;
     setDefaultCommand(hold());
   }
 
+  /** Creates a new end effector hold depending on robot state */
   public static EndEffectorHold create() {
     return Robot.isReal() ? new EndEffectorHold(realMotor()) : none();
   }

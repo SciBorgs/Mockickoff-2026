@@ -1,21 +1,21 @@
-package org.sciborgs1155.robot.endEffectorPivot;
+package org.sciborgs1155.robot.endeffectorpivot;
 
 import static edu.wpi.first.units.Units.Radians;
 import static edu.wpi.first.units.Units.RadiansPerSecond;
 import static edu.wpi.first.units.Units.RadiansPerSecondPerSecond;
 import static org.sciborgs1155.robot.Constants.*;
-import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.A;
-import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.D;
-import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.G;
-import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.I;
-import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.MAX_ACCEL;
-import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.MAX_ANGLE;
-import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.MAX_VELOCITY;
-import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.MIN_ANGLE;
-import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.P;
-import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.POSITION_TOLERANCE;
-import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.S;
-import static org.sciborgs1155.robot.endEffectorPivot.EndEffectorPivotConstants.V;
+import static org.sciborgs1155.robot.endeffectorpivot.EndEffectorPivotConstants.A;
+import static org.sciborgs1155.robot.endeffectorpivot.EndEffectorPivotConstants.D;
+import static org.sciborgs1155.robot.endeffectorpivot.EndEffectorPivotConstants.G;
+import static org.sciborgs1155.robot.endeffectorpivot.EndEffectorPivotConstants.I;
+import static org.sciborgs1155.robot.endeffectorpivot.EndEffectorPivotConstants.MAX_ACCEL;
+import static org.sciborgs1155.robot.endeffectorpivot.EndEffectorPivotConstants.MAX_ANGLE;
+import static org.sciborgs1155.robot.endeffectorpivot.EndEffectorPivotConstants.MAX_VELOCITY;
+import static org.sciborgs1155.robot.endeffectorpivot.EndEffectorPivotConstants.MIN_ANGLE;
+import static org.sciborgs1155.robot.endeffectorpivot.EndEffectorPivotConstants.P;
+import static org.sciborgs1155.robot.endeffectorpivot.EndEffectorPivotConstants.POSITION_TOLERANCE;
+import static org.sciborgs1155.robot.endeffectorpivot.EndEffectorPivotConstants.S;
+import static org.sciborgs1155.robot.endeffectorpivot.EndEffectorPivotConstants.V;
 
 import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.math.MathUtil;
@@ -53,6 +53,7 @@ public class EndEffectorPivot extends SubsystemBase implements AutoCloseable {
   private final DoubleEntry tuningV = Tuning.entry("Robot/tuning/endeffector/V", V);
   private final DoubleEntry tuningA = Tuning.entry("Robot/tuning/endeffector/A", A);
 
+  /** Pivot Constructor */
   public EndEffectorPivot(EndEffectorPivotIO hardware) {
     this.hardware = hardware;
 
@@ -146,15 +147,21 @@ public class EndEffectorPivot extends SubsystemBase implements AutoCloseable {
       ff.setKs(tuningS.get());
     }
     LoggingUtils.log(
-        "/Robot/Pivot/command",
+        "/Robot/endeffectorPivot/command",
         Optional.ofNullable(getCurrentCommand()).map(Command::getName).orElse("none"));
   }
 
+  /**
+   * @return Setpoint
+   */
   @Logged
   public double angleSetpoint() {
     return pid.getSetpoint().position;
   }
 
+  /**
+   * @return Goal
+   */
   @Logged
   public double goal() {
     return pid.getGoal().position;
