@@ -85,7 +85,7 @@ public class Robot extends CommandRobot {
     CommandScheduler.getInstance().run();
     Tracer.endTrace();
   }
-
+  
   /** Configures basic behavior for different periods during the game. */
   private void configureGameBehavior() {
     // TODO: Add configs for all additional libraries, components, intersubsystem interaction

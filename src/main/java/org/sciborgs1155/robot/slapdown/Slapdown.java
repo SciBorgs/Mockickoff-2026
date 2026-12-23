@@ -1,8 +1,6 @@
 package org.sciborgs1155.robot.slapdown;
 
 import static edu.wpi.first.units.Units.*;
-import static edu.wpi.first.units.Units.Radians;
-import static edu.wpi.first.units.Units.Volts;
 import static org.sciborgs1155.robot.Constants.*;
 import static org.sciborgs1155.robot.slapdown.SlapdownConstants.*;
 
@@ -171,14 +169,15 @@ public class Slapdown extends SubsystemBase implements AutoCloseable, SlapdownIO
    */
   public void update(double angle) {
     double rads = MathUtil.clamp(angle, MIN_ANGLE.in(Radians), MAX_ANGLE.in(Radians));
-    double pidVoltage = pid.calculate(rads);
+    pid.setGoal(rads);
+    double pidVoltage = pid.calculate(position().in(Radians));
     double ffVoltage = ff.calculate(pid.getSetpoint().position, pid.getSetpoint().velocity);
     hardware.setVoltage(pidVoltage + ffVoltage);
   }
 
   @Override
   public void periodic() {
-    if (TUNING) {
+    if (TUNING || true) { //replace later
       pid.setP(tuningP.get());
       pid.setI(tuningI.get());
       pid.setD(tuningD.get());
@@ -187,6 +186,9 @@ public class Slapdown extends SubsystemBase implements AutoCloseable, SlapdownIO
       ff.setKv(tuningV.get());
       ff.setKs(tuningS.get());
     }
+   
+    hardware.periodic();
+  
   }
 
   @Override

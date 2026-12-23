@@ -25,6 +25,8 @@ public interface SlapdownIO extends AutoCloseable {
   // no params
   void stop();
 
+  default void periodic() {}
+
   // meant to free up memory after program termination
   // this prevents memory overflow when the robot creates new data for the new
   // subsystems

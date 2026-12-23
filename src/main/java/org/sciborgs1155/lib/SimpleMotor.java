@@ -41,7 +41,7 @@ public class SimpleMotor {
    * @param motor : {@link TalonFX} controller instance with device ID.
    * @param config : {@link TalonFXConfiguration} to apply to the motor.
    */
-  public static SimpleMotor talon(SparkFlex motor, SparkFlexConfig config) {
+  public static SimpleMotor talon(TalonFX motor, TalonFXConfiguration config) {
     FaultLogger.register(motor);
     TalonUtils.addMotor(motor);
     motor.getConfigurator().apply(config);

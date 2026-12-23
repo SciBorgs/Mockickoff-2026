@@ -31,13 +31,13 @@ public class SlapdownConstants {
   public static final Current STATOR_LIMIT = Amps.of(1); // made by david pls fix later
   public static final Angle POSITION_TOLERANCE = Radians.of(0.05);
 
-  public static final double P = 5;
+  public static final double P = 2;
   public static final double I = 0;
-  public static final double D = 0.1f;
+  public static final double D = 0.0f;
 
   public static final double S = 0;
   public static final double V = 0;
-  public static final double G = 0.7;
+  public static final double G = 0.015;
   public static final double A = 0;
 
   public static final Velocity<VoltageUnit> RAMP_RATE = Volts.of(0.5).per(Second);

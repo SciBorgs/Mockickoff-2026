@@ -60,6 +60,11 @@ public class SimSlapdown implements SlapdownIO {
     sim.setState(STARTING_ANGLE.in(Radians), 0);
   }
 
+
+  @Override 
+  public void periodic(){
+    sim.update(0.02);
+  }
   // meant to free up memory after program termination
   // this prevents memory overflow when the robot creates new data for the new
   // subsystems
