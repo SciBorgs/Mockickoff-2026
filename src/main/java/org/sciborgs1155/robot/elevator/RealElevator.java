@@ -55,7 +55,7 @@ public class RealElevator implements ElevatorIO {
     }
 
     @Override
-    public double velocity() {
+    public double getVelocity() {
        return leader.getVelocity().getValueAsDouble();
     }
 

@@ -5,7 +5,7 @@ public interface ElevatorIO extends AutoCloseable{
 
     public double getPosition();
 
-    public double velocity();
+    public double getVelocity();
 
     public void reset();
 }

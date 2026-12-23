@@ -17,7 +17,7 @@ public class NoElevator implements ElevatorIO {
     }
 
     @Override
-    public double velocity() {
+    public double getVelocity() {
         return 0;
     }
 
