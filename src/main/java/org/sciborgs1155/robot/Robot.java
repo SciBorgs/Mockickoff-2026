@@ -35,10 +35,12 @@ import org.sciborgs1155.lib.CommandRobot;
 import org.sciborgs1155.lib.FaultLogger;
 import org.sciborgs1155.lib.InputStream;
 import org.sciborgs1155.lib.Tracer;
+import org.sciborgs1155.robot.Ports.Intake;
 import org.sciborgs1155.robot.Ports.OI;
 import org.sciborgs1155.robot.commands.Alignment;
 import org.sciborgs1155.robot.commands.Autos;
 import org.sciborgs1155.robot.drive.Drive;
+import org.sciborgs1155.robot.slapdown.Slapdown;
 import org.sciborgs1155.robot.vision.Vision;
 
 /**
@@ -57,6 +59,7 @@ public class Robot extends CommandRobot {
 
   // SUBSYSTEMS
   private final Drive drive = Drive.create();
+  private final Slapdown slapdown = Slapdown.create();
   private final Vision vision = Vision.create();
 
   // COMMANDS
@@ -176,11 +179,15 @@ public class Robot extends CommandRobot {
 
     drive.setDefaultCommand(drive.drive(x, y, omega).withName("joysticks"));
 
+    driver.b().whileTrue(slapdown.extend());
+    slapdown.setDefaultCommand(slapdown.retract());
+
     if (TUNING) {
       SignalLogger.enableAutoLogging(false);
 
       // manual .start() call is blocking, for up to 100ms
       teleop().onTrue(Commands.runOnce(() -> SignalLogger.start()));
+      
       disabled().onTrue(Commands.runOnce(() -> SignalLogger.stop()));
     }
 

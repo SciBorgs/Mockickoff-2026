@@ -3,6 +3,9 @@ package org.sciborgs1155.lib;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.revrobotics.spark.SparkBase;
+import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.config.SparkFlexConfig;
+
 import java.util.function.DoubleConsumer;
 
 /**
@@ -38,7 +41,7 @@ public class SimpleMotor {
    * @param motor : {@link TalonFX} controller instance with device ID.
    * @param config : {@link TalonFXConfiguration} to apply to the motor.
    */
-  public static SimpleMotor talon(TalonFX motor, TalonFXConfiguration config) {
+  public static SimpleMotor talon(SparkFlex motor, SparkFlexConfig config) {
     FaultLogger.register(motor);
     TalonUtils.addMotor(motor);
     motor.getConfigurator().apply(config);
@@ -63,5 +66,10 @@ public class SimpleMotor {
   /** Closes the motor by running the close runnable specified in the constructor. */
   public void close() {
     close.run();
+  }
+
+  public static SimpleMotor talon(SparkFlex motor, SparkFlexConfig config) {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'talon'");
   }
 }

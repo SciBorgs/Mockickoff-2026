@@ -202,25 +202,25 @@ public class Slapdown extends SubsystemBase implements AutoCloseable, SlapdownIO
 
   @Override
   public Angle getPosition() {
-    // TODO Auto-generated method stub
+   
     return Radians.of(0.0);
   }
 
   @Override
   public AngularVelocity getVelocity() {
-    // TODO Auto-generated method stub
+    
     return RadiansPerSecond.of(0.0);
   }
 
   @Override
   public boolean atPosition(double target) {
-    // TODO Auto-generated method stub
+    
     return false;
   }
 
   @Override
   public void stop() {
-    // TODO Auto-generated method stub
+    
     return;
   }
 }
