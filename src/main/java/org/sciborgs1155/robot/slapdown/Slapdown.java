@@ -13,6 +13,7 @@ import edu.wpi.first.math.controller.ArmFeedforward;
 import edu.wpi.first.math.controller.ProfiledPIDController;
 import edu.wpi.first.networktables.DoubleEntry;
 import edu.wpi.first.units.measure.Angle;
+import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -24,7 +25,7 @@ import org.sciborgs1155.lib.Tuning;
 import org.sciborgs1155.robot.Robot;
 
 @Logged
-public class Slapdown extends SubsystemBase implements AutoCloseable {
+public class Slapdown extends SubsystemBase implements AutoCloseable, SlapdownIO {
   // hardware initialization
   private final SlapdownIO hardware;
 
@@ -32,13 +33,20 @@ public class Slapdown extends SubsystemBase implements AutoCloseable {
 
   private final ArmFeedforward ff = new ArmFeedforward(S, G, V, A);
 
-  @NotLogged private final DoubleEntry tuningP = Tuning.entry("Robot/tuning/slapdown/tuningP", P);
-  @NotLogged private final DoubleEntry tuningI = Tuning.entry("Robot/tuning/slapdown/tuningI", I);
-  @NotLogged private final DoubleEntry tuningD = Tuning.entry("Robot/tuning/slapdown/tuningD", D);
-  @NotLogged private final DoubleEntry tuningS = Tuning.entry("Robot/tuning/slapdown/tuningS", S);
-  @NotLogged private final DoubleEntry tuningG = Tuning.entry("Robot/tuning/slapdown/tuningG", G);
-  @NotLogged private final DoubleEntry tuningV = Tuning.entry("Robot/tuning/slapdown/tuningV", V);
-  @NotLogged private final DoubleEntry tuningA = Tuning.entry("Robot/tuning/slapdown/tuningA", A);
+  @NotLogged
+  private final DoubleEntry tuningP = Tuning.entry("Robot/tuning/slapdown/tuningP", P);
+  @NotLogged
+  private final DoubleEntry tuningI = Tuning.entry("Robot/tuning/slapdown/tuningI", I);
+  @NotLogged
+  private final DoubleEntry tuningD = Tuning.entry("Robot/tuning/slapdown/tuningD", D);
+  @NotLogged
+  private final DoubleEntry tuningS = Tuning.entry("Robot/tuning/slapdown/tuningS", S);
+  @NotLogged
+  private final DoubleEntry tuningG = Tuning.entry("Robot/tuning/slapdown/tuningG", G);
+  @NotLogged
+  private final DoubleEntry tuningV = Tuning.entry("Robot/tuning/slapdown/tuningV", V);
+  @NotLogged
+  private final DoubleEntry tuningA = Tuning.entry("Robot/tuning/slapdown/tuningA", A);
 
   /** Routine for recording and analyzing motor data. */
   private final SysIdRoutine sysIdRoutine;
@@ -55,10 +63,9 @@ public class Slapdown extends SubsystemBase implements AutoCloseable {
 
     setDefaultCommand(retract());
 
-    sysIdRoutine =
-        new SysIdRoutine(
-            new Config(RAMP_RATE, STEP_VOLTAGE, TIME_OUT),
-            new Mechanism(voltage -> hardware.setVoltage(voltage.in(Volts)), null, this));
+    sysIdRoutine = new SysIdRoutine(
+        new Config(RAMP_RATE, STEP_VOLTAGE, TIME_OUT),
+        new Mechanism(voltage -> hardware.setVoltage(voltage.in(Volts)), null, this));
     SmartDashboard.putData(
         "Robot/slapdown/quasistatic forward",
         sysIdRoutine
@@ -86,8 +93,9 @@ public class Slapdown extends SubsystemBase implements AutoCloseable {
   }
 
   /**
-   * @return a real Slapdown if the Slapdown is real and a simmed Slapdown if it is not in order to
-   *     simulate the arm
+   * @return a real Slapdown if the Slapdown is real and a simmed Slapdown if it
+   *         is not in order to
+   *         simulate the arm
    */
   public static Slapdown create() {
     return new Slapdown(Robot.isReal() ? new RealSlapdown() : new SimSlapdown());
@@ -182,7 +190,37 @@ public class Slapdown extends SubsystemBase implements AutoCloseable {
   }
 
   @Override
-  public void close() throws Exception {
-    hardware.close();
+  public void close() {
+    return;
+  }
+
+  @Override
+  public void setVoltage(double voltage) {
+    // TODO Auto-generated method stub
+    return;
+  }
+
+  @Override
+  public Angle getPosition() {
+    // TODO Auto-generated method stub
+    return Radians.of(0.0);
+  }
+
+  @Override
+  public AngularVelocity getVelocity() {
+    // TODO Auto-generated method stub
+    return RadiansPerSecond.of(0.0);
+  }
+
+  @Override
+  public boolean atPosition(double target) {
+    // TODO Auto-generated method stub
+    return false;
+  }
+
+  @Override
+  public void stop() {
+    // TODO Auto-generated method stub
+    return;
   }
 }

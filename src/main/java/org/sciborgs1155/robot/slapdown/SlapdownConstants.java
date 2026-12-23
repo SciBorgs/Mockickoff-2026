@@ -31,9 +31,9 @@ public class SlapdownConstants {
   public static final Current STATOR_LIMIT = Amps.of(1); // made by david pls fix later
   public static final Angle POSITION_TOLERANCE = Radians.of(0.05);
 
-  public static final double P = 10;
+  public static final double P = 5;
   public static final double I = 0;
-  public static final double D = 0;
+  public static final double D = 0.1f;
 
   public static final double S = 0;
   public static final double V = 0;
@@ -46,7 +46,6 @@ public class SlapdownConstants {
 
   public static final AngularVelocity MAX_VELOCITY = RadiansPerSecond.of(5);
   public static final AngularAcceleration MAX_ACCELERATION = RadiansPerSecondPerSecond.of(7);
-  public static final TrapezoidProfile.Constraints CONSTRAINTS =
-      new TrapezoidProfile.Constraints(
-          MAX_VELOCITY.in(RadiansPerSecond), MAX_ACCELERATION.in(RadiansPerSecondPerSecond));
+  public static final TrapezoidProfile.Constraints CONSTRAINTS = new TrapezoidProfile.Constraints(
+      MAX_VELOCITY.in(RadiansPerSecond), MAX_ACCELERATION.in(RadiansPerSecondPerSecond));
 }
