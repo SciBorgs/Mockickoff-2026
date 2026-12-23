@@ -1,37 +1,58 @@
 package org.sciborgs1155.robot.elevator;
 
-public class SimElevator implements ElevatorIO {
-    public SimElevator() {
+import static org.sciborgs1155.robot.elevator.ElevatorConstants.WEIGHT;
 
+import org.sciborgs1155.robot.Constants;
+
+import static edu.wpi.first.units.Units.Kilograms;
+import static edu.wpi.first.units.Units.Meters;
+import static edu.wpi.first.units.Units.Seconds;
+import static org.sciborgs1155.robot.elevator.ElevatorConstants.GEARING;
+import static org.sciborgs1155.robot.elevator.ElevatorConstants.SPROCKET_RADIUS;
+import static org.sciborgs1155.robot.elevator.ElevatorConstants.MIN_EXTENSION;
+import static org.sciborgs1155.robot.elevator.ElevatorConstants.MAX_EXTENSION;
+
+import edu.wpi.first.math.system.LinearSystem;
+import edu.wpi.first.math.system.plant.DCMotor;
+import edu.wpi.first.math.system.plant.LinearSystemId;
+import edu.wpi.first.wpilibj.simulation.ElevatorSim;
+
+public class SimElevator implements ElevatorIO {
+    private final ElevatorSim elevator = new ElevatorSim(
+        LinearSystemId.createElevatorSystem(
+            DCMotor.getKrakenX60(2), WEIGHT.in(Kilograms), SPROCKET_RADIUS.in(Meters), GEARING),
+        DCMotor.getKrakenX60(2),
+        MIN_EXTENSION.in(Meters),
+        MAX_EXTENSION.in(Meters),
+        true,
+        MIN_EXTENSION.in(Meters)
+    );
+
+    public SimElevator() {
+        elevator.update(0);
     }
 
     @Override
-    public void close() throws Exception {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'close'");
-    }
+    public void close() throws Exception {}
 
     @Override
     public void setVoltage(double voltage) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setVoltage'");
+        elevator.setInputVoltage(voltage);
+        elevator.update(Constants.PERIOD.in(Seconds));
     }
 
     @Override
     public double getPosition() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getPosition'");
+        return elevator.getPositionMeters();
     }
 
     @Override
-    public double velocity() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'velocity'");
+    public double getVelocity() {
+        return elevator.getVelocityMetersPerSecond();
     }
 
     @Override
     public void reset() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'reset'");
+        elevator.setState(0, 0);
     }
 }
