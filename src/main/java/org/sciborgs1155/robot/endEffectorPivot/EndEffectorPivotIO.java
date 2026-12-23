@@ -19,7 +19,4 @@ public interface EndEffectorPivotIO extends AutoCloseable {
    * @return velocity in radians per sec
    */
   AngularVelocity velocity();
-
-  /** Resets position */
-  void resetPosition();
 }

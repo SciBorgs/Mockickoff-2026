@@ -47,11 +47,6 @@ public class RealEndEffectorPivot implements EndEffectorPivotIO {
   }
 
   @Override
-  public void resetPosition() {
-    motor.setPosition(0);
-  }
-
-  @Override
   public void close() throws Exception {
     motor.close();
   }

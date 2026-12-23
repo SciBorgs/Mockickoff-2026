@@ -51,9 +51,4 @@ public class SimEndEffectorPivot implements EndEffectorPivotIO {
   public AngularVelocity velocity() {
     return RadiansPerSecond.of(sim.getVelocityRadPerSec());
   }
-
-  @Override
-  public void resetPosition() {
-    sim.setState(0, 0);
-  }
 }

@@ -135,22 +135,6 @@ public class EndEffectorPivot extends SubsystemBase implements AutoCloseable {
     return pid.atGoal();
   }
 
-  @Override
-  public void periodic() {
-    if (TUNING) {
-      pid.setP(tuningP.get());
-      pid.setI(tuningI.get());
-      pid.setD(tuningD.get());
-      ff.setKg(tuningG.get());
-      ff.setKa(tuningA.get());
-      ff.setKv(tuningV.get());
-      ff.setKs(tuningS.get());
-    }
-    LoggingUtils.log(
-        "/Robot/endeffectorPivot/command",
-        Optional.ofNullable(getCurrentCommand()).map(Command::getName).orElse("none"));
-  }
-
   /**
    * @return Setpoint
    */
@@ -170,5 +154,21 @@ public class EndEffectorPivot extends SubsystemBase implements AutoCloseable {
   @Override
   public void close() throws Exception {
     hardware.close();
+  }
+
+  @Override
+  public void periodic() {
+    if (TUNING) {
+      pid.setP(tuningP.get());
+      pid.setI(tuningI.get());
+      pid.setD(tuningD.get());
+      ff.setKg(tuningG.get());
+      ff.setKa(tuningA.get());
+      ff.setKv(tuningV.get());
+      ff.setKs(tuningS.get());
+    }
+    LoggingUtils.log(
+        "/Robot/endeffectorPivot/command",
+        Optional.ofNullable(getCurrentCommand()).map(Command::getName).orElse("none"));
   }
 }
