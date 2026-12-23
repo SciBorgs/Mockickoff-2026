@@ -37,10 +37,6 @@ public class RealSlapdown implements SlapdownIO {
     FaultLogger.register(intakeMotor);
   }
 
-  /**
-   * @return voltage of intake
-   *     <p>params: none
-   */
   @Override
   public void setVoltage(double voltage) {
     intakeMotor.setVoltage(voltage);

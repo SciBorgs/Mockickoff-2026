@@ -21,3 +21,6 @@ Don't need to comment initiation of hardware
 Hardware is supposed to be a SlapdownIO object, not a simple motor. --> Simple motors are for not having any control over them, simply spin at full power forward, backward, or don't spin. Using this whole structure allows for use of PID, which is fine use of motors.
 Genuinely you have to like completely redo this you copied completely the wrong file - use a Subsystem.java file from a subsystem that uses PID.
 so javadocs here...
+
+Real
+redo with talon motors
