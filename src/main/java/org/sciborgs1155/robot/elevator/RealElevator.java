@@ -40,31 +40,27 @@ public class RealElevator implements ElevatorIO {
 
     @Override
     public void close() throws Exception {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'close'");
+        leader.close();
+        follower.close();
     }
 
     @Override
     public void setVoltage(double voltage) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setVoltage'");
+        leader.setVoltage(voltage);
     }
 
     @Override
     public double getPosition() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getPosition'");
+        return leader.getPosition().getValueAsDouble();
     }
 
     @Override
     public double velocity() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'velocity'");
+       return leader.getVelocity().getValueAsDouble();
     }
 
     @Override
     public void reset() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'reset'");
+        leader.setPosition(0);
     }
 }
