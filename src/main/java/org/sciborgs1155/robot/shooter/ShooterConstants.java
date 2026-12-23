@@ -10,32 +10,31 @@ import edu.wpi.first.units.measure.Distance;
 
 public class ShooterConstants {
 
-  public static final double GEARING = 0.0;
+  public static final double GEARING = 1.0;
 
-  public static final Distance RADIUS = Inches.of(0);
+  public static final Distance RADIUS = Inches.of(2);
   public static final Distance CIRCUMFERENCE = RADIUS.times(2 * Math.PI);
-  public static final double MOI = 0.0;
+  public static final double MOI = 0.001;
 
-  public static final double MAX_VOLTAGE = 0;
+  public static final double MAX_VOLTAGE = 12.0;
 
-  public static final AngularVelocity IDLE_VELOCITY = RadiansPerSecond.of(0);
-  public static final AngularVelocity MAX_VELOCITY = RadiansPerSecond.of(0);
-  public static final double MAX_ACCELERATION = 0;
-  public static final double MAX_JERK = 0;
+  public static final AngularVelocity IDLE_VELOCITY = RadiansPerSecond.of(50);
+  public static final AngularVelocity MAX_VELOCITY = RadiansPerSecond.of(400);
+  public static final double MAX_ACCELERATION = 5000;
+  public static final double MAX_JERK = 2000;
 
   public static final Current STATOR_CURRENT_LIMIT = Amps.of(100);
   public static final Current SUPPLY_CURRENT_LIMIT = Amps.of(100);
 
-  public static final AngularVelocity VELOCITY_TOLERANCE = RadiansPerSecond.of(0);
+  public static final AngularVelocity VELOCITY_TOLERANCE = RadiansPerSecond.of(10);
 
   public static final class ControlConstants {
-    public static final double P = 0.0;
+    public static final double P = 0.03;
     public static final double I = 0.0;
     public static final double D = 0.0;
 
-    public static final double S = 0.0;
-    public static final double V = 0.0;
+    public static final double S = 0;
+    public static final double V = 0.02;
     public static final double A = 0.0;
-    public static final double G = 0.0;
   }
 }
