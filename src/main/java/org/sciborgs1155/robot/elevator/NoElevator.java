@@ -6,34 +6,21 @@ public class NoElevator implements ElevatorIO {
     }
 
     @Override
-    public void close() throws Exception {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'close'");
-    }
+    public void close() throws Exception {}
 
     @Override
-    public void setVoltage(double voltage) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setVoltage'");
-    }
+    public void setVoltage(double voltage) {}
 
     @Override
     public double getPosition() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getPosition'");
+        return 0;
     }
 
     @Override
     public double velocity() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'velocity'");
+        return 0;
     }
 
     @Override
-    public void reset() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'reset'");
-    }
-    
-    
+    public void reset() {}
 }
