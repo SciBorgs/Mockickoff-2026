@@ -1,88 +1,186 @@
 package org.sciborgs1155.robot.slapdown;
 
-import static edu.wpi.first.units.Units.Amps;
-import static org.sciborgs1155.robot.Ports.Slapdown.*;
-import static org.sciborgs1155.robot.slapdown.SlapdownConstants.CURRENT_LIMIT;
-import static org.sciborgs1155.robot.slapdown.SlapdownConstants.INTAKE_POWER;
+import static edu.wpi.first.units.Units.*;
+import static edu.wpi.first.units.Units.Radians;
+import static edu.wpi.first.units.Units.Volts;
+import static org.sciborgs1155.robot.Constants.*;
+import static org.sciborgs1155.robot.slapdown.SlapdownConstants.*;
 
-import com.ctre.phoenix6.configs.TalonFXConfiguration;
-import com.ctre.phoenix6.hardware.TalonFX;
-import com.ctre.phoenix6.signals.InvertedValue;
-import com.ctre.phoenix6.signals.NeutralModeValue;
+import edu.wpi.first.epilogue.Logged;
+import edu.wpi.first.epilogue.NotLogged;
+import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.math.controller.ArmFeedforward;
+import edu.wpi.first.math.controller.ProfiledPIDController;
+import edu.wpi.first.networktables.DoubleEntry;
+import edu.wpi.first.units.measure.Angle;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import org.sciborgs1155.lib.SimpleMotor;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Config;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Mechanism;
+import org.sciborgs1155.lib.Tuning;
 import org.sciborgs1155.robot.Robot;
 
+@Logged
 public class Slapdown extends SubsystemBase implements AutoCloseable {
+  // hardware initialization
+  private final SlapdownIO hardware;
 
-  // hardware init
-  private final SimpleMotor hardware;
+  private final ProfiledPIDController pid = new ProfiledPIDController(P, I, D, CONSTRAINTS);
 
-  public Slapdown(SimpleMotor hardware) {
+  private final ArmFeedforward ff = new ArmFeedforward(S, G, V, A);
+
+  @NotLogged private final DoubleEntry tuningP = Tuning.entry("Robot/tuning/slapdown/tuningP", P);
+  @NotLogged private final DoubleEntry tuningI = Tuning.entry("Robot/tuning/slapdown/tuningI", I);
+  @NotLogged private final DoubleEntry tuningD = Tuning.entry("Robot/tuning/slapdown/tuningD", D);
+  @NotLogged private final DoubleEntry tuningS = Tuning.entry("Robot/tuning/slapdown/tuningS", S);
+  @NotLogged private final DoubleEntry tuningG = Tuning.entry("Robot/tuning/slapdown/tuningG", G);
+  @NotLogged private final DoubleEntry tuningV = Tuning.entry("Robot/tuning/slapdown/tuningV", V);
+  @NotLogged private final DoubleEntry tuningA = Tuning.entry("Robot/tuning/slapdown/tuningA", A);
+
+  /** Routine for recording and analyzing motor data. */
+  private final SysIdRoutine sysIdRoutine;
+
+  /**
+   * @param hardware the hardware is the object that will be operated on
+   */
+  public Slapdown(SlapdownIO hardware) {
     this.hardware = hardware;
-    setDefaultCommand(stop());
+
+    pid.setTolerance(POSITION_TOLERANCE.in(Radians));
+    hardware.stop();
+    pid.setGoal(START_ANGLE.in(Radians));
+
+    setDefaultCommand(retract());
+
+    sysIdRoutine =
+        new SysIdRoutine(
+            new Config(RAMP_RATE, STEP_VOLTAGE, TIME_OUT),
+            new Mechanism(voltage -> hardware.setVoltage(voltage.in(Volts)), null, this));
+    SmartDashboard.putData(
+        "Robot/slapdown/quasistatic forward",
+        sysIdRoutine
+            .quasistatic(Direction.kForward)
+            .until(() -> atPosition(MAX_ANGLE))
+            .withName("slapdown quasistatic forward"));
+    SmartDashboard.putData(
+        "Robot/slapdown/quasistatic backward",
+        sysIdRoutine
+            .quasistatic(Direction.kReverse)
+            .until(() -> atPosition(MIN_ANGLE))
+            .withName("slapdown quasistatic backward"));
+    SmartDashboard.putData(
+        "Robot/slapdown/dynamic forward",
+        sysIdRoutine
+            .dynamic(Direction.kForward)
+            .until(() -> atPosition(MAX_ANGLE))
+            .withName("slapdown dynamic forward"));
+    SmartDashboard.putData(
+        "Robot/slapdown/dynamic backward",
+        sysIdRoutine
+            .dynamic(Direction.kReverse)
+            .until(() -> atPosition(MIN_ANGLE))
+            .withName("slapdown dynamic backward"));
   }
 
   /**
-   * @return real intake if intake is real, sim if no arm sim
+   * @return a real Slapdown if the Slapdown is real and a simmed Slapdown if it is not in order to
+   *     simulate the arm
    */
   public static Slapdown create() {
-    return Robot.isReal() ? new Slapdown(realMotor()) : none();
+    return new Slapdown(Robot.isReal() ? new RealSlapdown() : new SimSlapdown());
   }
 
   /**
-   * @return simple motor for rollers
-   */
-  private static SimpleMotor realMotor() {
-    final TalonFX motor = new TalonFX(SLAPDOWN_MOTOR);
-    TalonFXConfiguration config = new TalonFXConfiguration();
-    config.CurrentLimits.StatorCurrentLimit = ((int) CURRENT_LIMIT.in(Amps));
-    config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
-
-    config.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
-    motor.getConfigurator().apply(config);
-
-    return SimpleMotor.talon(motor, config);
-  }
-
-  /**
-   * @return create new intake without hardware
+   * @return a non-implemented slapdown
    */
   public static Slapdown none() {
-    return new Slapdown(SimpleMotor.none());
+    return new Slapdown(new NoSlapdown());
   }
 
   /**
-   * @param power
-   * @return start rolling rollers at power
+   * Command Factory
+   *
+   * @param angle go to angle
+   * @return command to make the Slapdown go to the angle
    */
-  public Command spin(double power) {
-    return run(() -> hardware.set(power));
+  public Command goTo(double angle) {
+    return run(() -> update(angle)).withName("go to angle");
   }
 
   /**
-   * @return make intake motors spin for outake
+   * @return slap down the intake
    */
-  public Command intake() {
-    return spin(INTAKE_POWER);
+  public Command extend() {
+    return goTo(MIN_ANGLE.in(Radians));
   }
 
   /**
-   * @return make intake motors spin for intake
+   * @return bring up the intake
    */
-  public Command outtake() {
-    return spin(-INTAKE_POWER);
+  public Command retract() {
+    return goTo(MAX_ANGLE.in(Radians));
   }
 
   /**
-   * @return stop motors
+   * @return the position of the slapdown
    */
-  public Command stop() {
-    return spin(0);
+  @Logged
+  public Angle position() {
+    return (Angle) hardware.getPosition();
   }
 
-  /** close hardware */
+  /**
+   * @return the position of the pid
+   */
+  @Logged
+  public double setpoint() {
+    return pid.getSetpoint().position;
+  }
+
+  /**
+   * @param angle test if the Slapdown is at said angle
+   * @return the test
+   */
+  public boolean atPosition(Angle angle) {
+    return angle.isNear(hardware.getPosition(), POSITION_TOLERANCE.in(Radians));
+  }
+
+  /**
+   * checks whether the slapdown is at a set desired state
+   *
+   * @return Whether or not the slapdown is at its desired state.
+   */
+  @Logged
+  public boolean atGoal() {
+    return pid.atGoal();
+  }
+
+  /**
+   * @param angle set the Slapdown to be at said angle
+   */
+  public void update(double angle) {
+    double rads = MathUtil.clamp(angle, MIN_ANGLE.in(Radians), MAX_ANGLE.in(Radians));
+    double pidVoltage = pid.calculate(rads);
+    double ffVoltage = ff.calculate(pid.getSetpoint().position, pid.getSetpoint().velocity);
+    hardware.setVoltage(pidVoltage + ffVoltage);
+  }
+
+  @Override
+  public void periodic() {
+    if (TUNING) {
+      pid.setP(tuningP.get());
+      pid.setI(tuningI.get());
+      pid.setD(tuningD.get());
+      ff.setKg(tuningG.get());
+      ff.setKa(tuningA.get());
+      ff.setKv(tuningV.get());
+      ff.setKs(tuningS.get());
+    }
+  }
+
   @Override
   public void close() throws Exception {
     hardware.close();

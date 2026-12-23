@@ -76,4 +76,9 @@ public class RealSlapdown implements SlapdownIO {
   public void close() {
     intakeMotor.close();
   }
+
+  @Override
+  public boolean atPosition(double target) {
+    return Math.abs(getPosition().in(Radians) - target) <= POSITION_TOLERANCE.in(Radians);
+  }
 }

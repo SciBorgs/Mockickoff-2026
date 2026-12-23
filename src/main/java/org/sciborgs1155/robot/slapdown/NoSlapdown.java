@@ -7,6 +7,10 @@ import edu.wpi.first.units.measure.AngularVelocity;
 
 public class NoSlapdown {
   // Sets voltage of intake
+  public NoSlapdown() {
+    return;
+  }
+
   void setVoltage(double voltage) {
     return;
   }

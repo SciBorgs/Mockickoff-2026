@@ -30,6 +30,10 @@ public class SimSlapdown implements SlapdownIO {
     sim.setInputVoltage(voltage);
   }
 
+  public boolean atPosition(double target) {
+    return Math.abs(sim.getAngleRads() - target) <= POSITION_TOLERANCE.in(Radians);
+  }
+
   /**
    * @return position of intake in radians
    *     <p>params: none
@@ -57,7 +61,8 @@ public class SimSlapdown implements SlapdownIO {
   }
 
   // meant to free up memory after program termination
-  // this prevents memory overflow when the robot creates new data for the new subsystems
+  // this prevents memory overflow when the robot creates new data for the new
+  // subsystems
   @Override
   public void close() {}
 }

@@ -19,6 +19,8 @@ public interface SlapdownIO extends AutoCloseable {
   // params: none
   AngularVelocity getVelocity();
 
+  boolean atPosition(double target);
+
   // idk why i added this but it's good for being concise for setting power to 0
   // no params
   void stop();
