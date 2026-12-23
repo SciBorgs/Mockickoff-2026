@@ -11,25 +11,30 @@ public interface SlapdownIO extends AutoCloseable {
   void setVoltage(double voltage);
 
   /**
-   * @return the position of the intake in radians.
+   * @return returns the position of the intake in radians.
    */
   Angle getPosition();
 
-  // returns velocity of intake in radians per second
-  // params: none
+  /**
+   * @return returns the velocity of the intake in radians per second.
+   */
   AngularVelocity getVelocity();
 
+  /**
+   * @return returns a bool on whether the motor position is close enough to the target.
+   * @param target
+   */
   boolean atPosition(double target);
 
-  // idk why i added this but it's good for being concise for setting power to 0
-  // no params
-  void stop();
+  // stop method is redundant
+
+  // void stop();
 
   default void periodic() {}
 
-  // meant to free up memory after program termination
-  // this prevents memory overflow when the robot creates new data for the new
-  // subsystems
+  /**
+   * @return meant to ensure memory is freed up correctly between runs.
+   */
   @Override
   void close();
 }

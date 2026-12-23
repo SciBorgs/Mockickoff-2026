@@ -6,35 +6,27 @@ import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
 
 public class NoSlapdown implements SlapdownIO {
-  // Sets voltage of intake
+  
   public NoSlapdown() {
     return;
   }
-
+  @Override 
   public void setVoltage(double voltage) {
     return;
   }
-
+  @Override 
   public boolean atPosition(double position) {
     return false;
   }
-
-  // Returns position of intake in radians
+  @Override 
   public Angle getPosition() {
     return Radians.of(0.0);
   }
-
-  // Returns velocity of intake in radians per second
+  @Override 
   public AngularVelocity getVelocity() {
     return RadiansPerSecond.of(0.0);
   }
 
-  // Stops motor (does nothing here)
-  public void stop() {
-    return;
-  }
-
-  // Dies
-  public void close() {
-  }
+  @Override 
+  public void close() {}
 }

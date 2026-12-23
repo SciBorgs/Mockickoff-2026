@@ -35,7 +35,6 @@ import org.sciborgs1155.lib.CommandRobot;
 import org.sciborgs1155.lib.FaultLogger;
 import org.sciborgs1155.lib.InputStream;
 import org.sciborgs1155.lib.Tracer;
-import org.sciborgs1155.robot.Ports.Intake;
 import org.sciborgs1155.robot.Ports.OI;
 import org.sciborgs1155.robot.commands.Alignment;
 import org.sciborgs1155.robot.commands.Autos;
@@ -85,7 +84,7 @@ public class Robot extends CommandRobot {
     CommandScheduler.getInstance().run();
     Tracer.endTrace();
   }
-  
+
   /** Configures basic behavior for different periods during the game. */
   private void configureGameBehavior() {
     // TODO: Add configs for all additional libraries, components, intersubsystem interaction
@@ -187,7 +186,7 @@ public class Robot extends CommandRobot {
 
       // manual .start() call is blocking, for up to 100ms
       teleop().onTrue(Commands.runOnce(() -> SignalLogger.start()));
-      
+
       disabled().onTrue(Commands.runOnce(() -> SignalLogger.stop()));
     }
 

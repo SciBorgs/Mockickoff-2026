@@ -21,7 +21,7 @@ public class Intake extends SubsystemBase implements AutoCloseable {
 
   public Intake(SimpleMotor hardware) {
     this.hardware = hardware;
-    setDefaultCommand(stop());
+    setDefaultCommand(spin(0.0));
   }
 
   /**
