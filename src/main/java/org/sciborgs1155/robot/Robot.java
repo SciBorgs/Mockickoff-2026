@@ -40,6 +40,8 @@ import org.sciborgs1155.robot.commands.Alignment;
 import org.sciborgs1155.robot.commands.Autos;
 import org.sciborgs1155.robot.drive.Drive;
 import org.sciborgs1155.robot.vision.Vision;
+import org.sciborgs1155.robot.elevator.Elevator;
+import org.sciborgs1155.robot.elevator.ElevatorConstants.Level;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -58,6 +60,7 @@ public class Robot extends CommandRobot {
   // SUBSYSTEMS
   private final Drive drive = Drive.create();
   private final Vision vision = Vision.create();
+  private final Elevator elevator = Elevator.create();
 
   // COMMANDS
   private final Alignment align = new Alignment(drive);
@@ -196,6 +199,11 @@ public class Robot extends CommandRobot {
         .onFalse(Commands.runOnce(() -> speedMultiplier = Constants.FULL_SPEED_MULTIPLIER));
 
     // TODO: Add any additional bindings.
+
+    operator.a().whileTrue(elevator.scoreLevel(Level.L1));
+    operator.b().whileTrue(elevator.scoreLevel(Level.L2));
+    operator.x().whileTrue(elevator.scoreLevel(Level.L3));
+    operator.y().whileTrue(elevator.scoreLevel(Level.L4));
   }
 
   /**
