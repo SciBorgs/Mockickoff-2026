@@ -2,9 +2,8 @@ package org.sciborgs1155.robot;
 
 import static java.util.Map.entry;
 
-import java.util.Map;
-
 import com.ctre.phoenix6.CANBus;
+import java.util.Map;
 
 public final class Ports {
   // TODO: Add and change all ports as needed.
@@ -55,9 +54,11 @@ public final class Ports {
     private Drive() {}
   }
 
-  public static final class intake {
+  public static final class Arm {
     public static final int ARM_PIVOT = 67;
     public static final CANBus CANBUS = new CANBus();
+
+    private Arm() {}
   }
 
   public static final class LEDs {

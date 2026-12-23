@@ -5,15 +5,21 @@ public interface ArmIO extends AutoCloseable {
   /**
    * @return The position in radians.
    */
-  public double position();
+  double position();
 
   /**
    * @return The position in radians/sec.
    */
-  public double velocity();
+  double velocity();
 
   /** Sets the voltage of the arm motor. */
-  public void setVoltage(double voltage);
+  void setVoltage(double voltage);
 
-  public void close();
+  /**
+   * (non-Javadoc)
+   *
+   * @see java.lang.AutoCloseable#close()
+   */
+  @Override
+  void close();
 }

@@ -16,15 +16,15 @@ import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Distance;
 
 /** Constants for the {@link Arm} subsystem. */
-public class ArmConstants {
-  public static final double kP = 0;
-  public static final double kI = 0;
-  public static final double kD = 0;
+public final class ArmConstants {
+  public static final double K_P = 0;
+  public static final double K_I = 0;
+  public static final double K_D = 0;
 
-  public static final double kS = 0.14739;
-  public static final double kV = 0;
-  public static final double kA = 0;
-  public static final double kG = 0.40557;
+  public static final double K_S = 0.14739;
+  public static final double K_V = 0;
+  public static final double K_A = 0;
+  public static final double K_G = 0.40557;
 
   public static final Angle DEFAULT_ANGLE = Radians.of(1.266); // Radians.of(Math.PI * 5 / 8);
 
@@ -59,4 +59,6 @@ public class ArmConstants {
   public static final Current SUPPLY_LIMIT = Amps.of(60);
   public static final Current CLIMB_LIMIT = Amps.of(120);
   public static final Current STATOR_LIMIT = Amps.of(60);
+
+  private ArmConstants() {}
 }
