@@ -1,33 +1,46 @@
 package org.sciborgs1155.robot.endeffectorpivot;
 
 import static edu.wpi.first.units.Units.Amps;
+import static org.sciborgs1155.robot.Ports.EndEffector.*;
 import static org.sciborgs1155.robot.endeffectorpivot.EndEffectorPivotConstants.*;
 
+import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.NeutralModeValue;
+import com.ctre.phoenix6.signals.SensorDirectionValue;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
 import org.sciborgs1155.lib.FaultLogger;
 import org.sciborgs1155.lib.TalonUtils;
-import org.sciborgs1155.robot.Ports.EndEffector;
 
 public class RealEndEffectorPivot implements EndEffectorPivotIO {
   private final TalonFX motor;
-  private final TalonFXConfiguration config;
+  private final TalonFXConfiguration motorConfig;
+  private final CANcoder encoder;
+  private final CANcoderConfiguration encoderConfig;
 
   /** Motor Configurations */
   public RealEndEffectorPivot() {
-    motor = new TalonFX(EndEffector.END_EFFECTOR_PIVOT);
-    config = new TalonFXConfiguration();
+    motor = new TalonFX(END_EFFECTOR_PIVOT);
+    motorConfig = new TalonFXConfiguration();
+    encoder = new CANcoder(ENCODER);
+    encoderConfig = new CANcoderConfiguration();
 
-    config.CurrentLimits.StatorCurrentLimit = STATOR_LIMIT.in(Amps);
-    config.CurrentLimits.SupplyCurrentLimit = SUPPLY_LIMIT.in(Amps);
-    config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
-    config.Feedback.SensorToMechanismRatio = GEARING;
+    motorConfig.CurrentLimits.StatorCurrentLimit = STATOR_LIMIT.in(Amps);
+    motorConfig.CurrentLimits.SupplyCurrentLimit = SUPPLY_LIMIT.in(Amps);
+    motorConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
 
-    motor.getConfigurator().apply(config);
+    // change later if needed
+    encoderConfig.MagnetSensor.MagnetOffset = 0.0;
+    encoderConfig.MagnetSensor.SensorDirection = SensorDirectionValue.CounterClockwise_Positive;
+    encoderConfig.MagnetSensor.AbsoluteSensorDiscontinuityPoint = 0.5;
+
+    encoder.getConfigurator().apply(encoderConfig);
+    motor.getConfigurator().apply(motorConfig);
     FaultLogger.register(motor);
+    FaultLogger.register(encoder);
     TalonUtils.addMotor(motor);
   }
 
@@ -38,16 +51,17 @@ public class RealEndEffectorPivot implements EndEffectorPivotIO {
 
   @Override
   public Angle position() {
-    return motor.getPosition().getValue();
+    return encoder.getPosition().getValue();
   }
 
   @Override
   public AngularVelocity velocity() {
-    return motor.getVelocity().getValue();
+    return encoder.getVelocity().getValue();
   }
 
   @Override
   public void close() throws Exception {
     motor.close();
+    encoder.close();
   }
 }

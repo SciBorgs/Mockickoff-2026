@@ -62,6 +62,7 @@ public final class Ports {
   public static final class EndEffector {
     public static final int END_EFFECTOR_HOLD = 21;
     public static final int END_EFFECTOR_PIVOT = 22;
+    public static final int ENCODER = 23;
 
     private EndEffector() {}
   }

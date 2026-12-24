@@ -23,7 +23,4 @@ public class NoEndEffectorPivot implements EndEffectorPivotIO {
   public AngularVelocity velocity() {
     return RadiansPerSecond.of(0);
   }
-
-  @Override
-  public void resetPosition() {}
 }
