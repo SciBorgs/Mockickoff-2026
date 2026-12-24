@@ -9,6 +9,7 @@ import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim;
 
 public class SimSlapdown implements SlapdownIO {
+
   private final SingleJointedArmSim sim =
       new SingleJointedArmSim(
           DCMotor.getKrakenX44(1),
@@ -30,6 +31,7 @@ public class SimSlapdown implements SlapdownIO {
     sim.setInputVoltage(voltage);
   }
 
+  @Override
   public boolean atPosition(double target) {
     return Math.abs(sim.getAngleRads() - target) <= POSITION_TOLERANCE.in(Radians);
   }
@@ -52,9 +54,7 @@ public class SimSlapdown implements SlapdownIO {
     return RadiansPerSecond.of(sim.getVelocityRadPerSec());
   }
 
-
-
-
+  /** sets sim slapdown to stop (0.0 volts) */
   public void stop() {
     sim.setState(STARTING_ANGLE.in(Radians), 0);
   }
@@ -63,7 +63,6 @@ public class SimSlapdown implements SlapdownIO {
   public void periodic() {
     sim.update(0.02);
   }
-
 
   @Override
   public void close() {}

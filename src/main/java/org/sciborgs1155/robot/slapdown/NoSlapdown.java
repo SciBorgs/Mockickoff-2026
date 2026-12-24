@@ -6,27 +6,30 @@ import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
 
 public class NoSlapdown implements SlapdownIO {
-  
-  public NoSlapdown() {
-    return;
-  }
-  @Override 
-  public void setVoltage(double voltage) {
-    return;
-  }
-  @Override 
+
+  /**
+   * @return construct NoSlapdown, which effectively only works as a placeholder
+   */
+  public NoSlapdown() {}
+
+  @Override
+  public void setVoltage(double voltage) {}
+
+  @Override
   public boolean atPosition(double position) {
     return false;
   }
-  @Override 
+
+  @Override
   public Angle getPosition() {
     return Radians.of(0.0);
   }
-  @Override 
+
+  @Override
   public AngularVelocity getVelocity() {
     return RadiansPerSecond.of(0.0);
   }
 
-  @Override 
+  @Override
   public void close() {}
 }

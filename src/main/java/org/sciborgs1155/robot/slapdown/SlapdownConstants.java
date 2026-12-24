@@ -13,12 +13,14 @@ import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.units.measure.Velocity;
 import edu.wpi.first.units.measure.Voltage;
 
-public class SlapdownConstants {
-  // Hey you! As of 12/23, these constants were copied from rookie bot except for PID SVGA.
+public final class SlapdownConstants {
+  // Hey you! As of 12/23, these constants were copied from rookie bot except for
+  // PID SVGA.
   // (Modified same day as writing this)
   // Replace later!
   // David says hi
   // Jacob said hi to david
+
   public static final Current CURRENT_LIMIT = Amps.of(30);
 
   public static final double INTAKE_POWER = 0.85;
@@ -51,4 +53,6 @@ public class SlapdownConstants {
   public static final TrapezoidProfile.Constraints CONSTRAINTS =
       new TrapezoidProfile.Constraints(
           MAX_VELOCITY.in(RadiansPerSecond), MAX_ACCELERATION.in(RadiansPerSecondPerSecond));
+
+  private SlapdownConstants() {}
 }

@@ -17,14 +17,15 @@ import org.sciborgs1155.lib.FaultLogger;
 
 public class RealSlapdown implements SlapdownIO {
 
-  private final SparkFlex intakeMotor;
+  private final SparkFlex slapdownMotor;
   private final SparkFlexConfig config;
   private final RelativeEncoder encoder;
 
+  /** Constructs RealSlapdown, instantiates and applies config using Constants file */
   public RealSlapdown() {
-    intakeMotor = new SparkFlex(INTAKE_MOTOR, MotorType.kBrushless);
+    slapdownMotor = new SparkFlex(INTAKE_MOTOR, MotorType.kBrushless);
 
-    encoder = intakeMotor.getEncoder();
+    encoder = slapdownMotor.getEncoder();
 
     config = new SparkFlexConfig();
 
@@ -32,45 +33,48 @@ public class RealSlapdown implements SlapdownIO {
     config.smartCurrentLimit((int) STATOR_LIMIT.in(Amps));
     config.idleMode(IdleMode.kBrake);
 
-    intakeMotor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+    slapdownMotor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
-    FaultLogger.register(intakeMotor);
+    FaultLogger.register(slapdownMotor);
   }
 
+  /** Sets voltage */
   @Override
   public void setVoltage(double voltage) {
-    intakeMotor.setVoltage(voltage);
+    slapdownMotor.setVoltage(voltage);
   }
 
   /**
    * @return position of intake in radians
    *     <p>params: none
    */
+  @Override
   public Angle getPosition() {
     double position =
         encoder.getPosition()
-            / SlapdownConstants
-                .GEARING; // gear ratio to covert motor rotations to physical rotations
-    return Radians.of(position * (2 * Math.PI));
+            / GEARING; // gear ratio to covert motor rotations to physical rotations
+    return Radians.of(position * 2 * Math.PI);
   }
 
   /**
    * @return intake velocity in radians per second
    *     <p>params: none
    */
+  @Override
   public AngularVelocity getVelocity() {
-    return RadiansPerSecond.of(
-        (encoder.getVelocity() / SlapdownConstants.GEARING) * (2 * Math.PI) / 60.0);
+    return RadiansPerSecond.of(encoder.getVelocity() / GEARING * 2 * Math.PI / 60.0);
   }
 
-  // Stops motor (does nothing here)
+  /**
+   * @return sets Slapdown to stop(0.0 volts)
+   */
   public void stop() {
-    intakeMotor.setVoltage(0.0);
+    slapdownMotor.setVoltage(0.0);
   }
 
-  // Dies
+  @Override
   public void close() {
-    intakeMotor.close();
+    slapdownMotor.close();
   }
 
   @Override

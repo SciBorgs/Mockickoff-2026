@@ -128,7 +128,7 @@ public class Slapdown extends SubsystemBase implements AutoCloseable, SlapdownIO
    */
   @Logged
   public Angle position() {
-    return (Angle) hardware.getPosition();
+    return hardware.getPosition();
   }
 
   /**
@@ -168,6 +168,7 @@ public class Slapdown extends SubsystemBase implements AutoCloseable, SlapdownIO
     hardware.setVoltage(pidVoltage + ffVoltage);
   }
 
+  /** runs every cycle */
   @Override
   public void periodic() {
     if (TUNING || true) { // replace later
@@ -184,34 +185,23 @@ public class Slapdown extends SubsystemBase implements AutoCloseable, SlapdownIO
   }
 
   @Override
-  public void close() {
-    return;
-  }
+  public void close() {}
 
   @Override
-  public void setVoltage(double voltage) {
-    // TODO Auto-generated method stub
-    return;
-  }
+  public void setVoltage(double voltage) {}
 
   @Override
   public Angle getPosition() {
-
     return Radians.of(0.0);
   }
 
   @Override
   public AngularVelocity getVelocity() {
-
     return RadiansPerSecond.of(0.0);
   }
 
   @Override
   public boolean atPosition(double target) {
-
     return false;
   }
-
- 
-
 }

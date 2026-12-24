@@ -18,16 +18,17 @@ import org.sciborgs1155.lib.Assertion.EqualityAssertion;
 import org.sciborgs1155.lib.Test;
 import org.sciborgs1155.robot.slapdown.Slapdown;
 
-public class SlapdownTest {
+class SlapdownTest {
   Slapdown slapdown;
 
   /** sets up slapdown */
   @BeforeEach
-  public void setup() {
+  void setup() {
     slapdown = Slapdown.create();
   }
 
-  public Test goToTest(double angle) {
+  /** uses lambda command to pass test */
+  Test goToTest(double angle) {
     Command testCommand = slapdown.goTo(angle);
     EqualityAssertion atGoal =
         Assertion.eAssert(
@@ -43,13 +44,13 @@ public class SlapdownTest {
    * @throws Exception reset pos
    */
   @AfterEach
-  public void destroy() throws Exception {
+  void destroy() throws Exception {
     reset(slapdown);
   }
 
   /** tests if changing orientation works correctly */
   @RepeatedTest(5)
-  public void orientation() {
+  void orientation() {
     double val = Math.random();
     double setpoint = val * MAX_ANGLE.in(Radians);
     CommandScheduler.getInstance().schedule(slapdown.goTo(setpoint));

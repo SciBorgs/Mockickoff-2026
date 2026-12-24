@@ -3,7 +3,7 @@ package org.sciborgs1155.robot.slapdown;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
 
-public interface SlapdownIO extends AutoCloseable {
+public interface SlapdownIO {
 
   /**
    * @param voltage the voltage to set the intake motor to.
@@ -26,15 +26,11 @@ public interface SlapdownIO extends AutoCloseable {
    */
   boolean atPosition(double target);
 
-  // stop method is redundant
-
-  // void stop();
-
+  /** runs every cycle */
   default void periodic() {}
 
   /**
    * @return meant to ensure memory is freed up correctly between runs.
    */
-  @Override
   void close();
 }

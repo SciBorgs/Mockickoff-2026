@@ -19,6 +19,10 @@ public class Intake extends SubsystemBase implements AutoCloseable {
   // hardware init
   private final SimpleMotor hardware;
 
+  /**
+   * @return construct the intake and set default command to run 0.0 volts
+   * @param hardware
+   */
   public Intake(SimpleMotor hardware) {
     this.hardware = hardware;
     setDefaultCommand(spin(0.0));
