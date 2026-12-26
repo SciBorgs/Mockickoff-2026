@@ -44,12 +44,12 @@ public class Shooter extends SubsystemBase implements AutoCloseable {
 
   private final SysIdRoutine characterization;
 
-  @NotLogged private final DoubleEntry tuningP = Tuning.entry("Robot/tuning/slapdown/tuningP", P);
-  @NotLogged private final DoubleEntry tuningI = Tuning.entry("Robot/tuning/slapdown/tuningI", I);
-  @NotLogged private final DoubleEntry tuningD = Tuning.entry("Robot/tuning/slapdown/tuningD", D);
-  @NotLogged private final DoubleEntry tuningS = Tuning.entry("Robot/tuning/slapdown/tuningS", S);
-  @NotLogged private final DoubleEntry tuningV = Tuning.entry("Robot/tuning/slapdown/tuningV", V);
-  @NotLogged private final DoubleEntry tuningA = Tuning.entry("Robot/tuning/slapdown/tuningA", A);
+  @NotLogged private final DoubleEntry tuningP = Tuning.entry("Robot/tuning/shooter/tuningP", P);
+  @NotLogged private final DoubleEntry tuningI = Tuning.entry("Robot/tuning/shooter/tuningI", I);
+  @NotLogged private final DoubleEntry tuningD = Tuning.entry("Robot/tuning/shooter/tuningD", D);
+  @NotLogged private final DoubleEntry tuningS = Tuning.entry("Robot/tuning/shooter/tuningS", S);
+  @NotLogged private final DoubleEntry tuningV = Tuning.entry("Robot/tuning/shooter/tuningV", V);
+  @NotLogged private final DoubleEntry tuningA = Tuning.entry("Robot/tuning/shooter/tuningA", A);
 
   /**
    * returns shooter subsystem
