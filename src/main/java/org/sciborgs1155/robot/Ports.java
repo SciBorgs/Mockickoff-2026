@@ -58,4 +58,16 @@ public final class Ports {
 
     private LEDs() {}
   }
+
+  public static final class Intake { // placeholder, we don't know ports yet
+    public static final int INTAKE_MOTOR = 2265;
+
+    private Intake() {}
+  }
+
+  public static final class Slapdown { // placeholder, we don't know ports yet
+    public static final int SLAPDOWN_MOTOR = 1155;
+
+    private Slapdown() {}
+  }
 }
