@@ -2,6 +2,7 @@ package org.sciborgs1155.robot;
 
 import static java.util.Map.entry;
 
+import com.ctre.phoenix6.CANBus;
 import java.util.Map;
 
 public final class Ports {
@@ -51,6 +52,13 @@ public final class Ports {
     public static final int REAR_RIGHT_CANCODER = 8;
 
     private Drive() {}
+  }
+
+  public static final class Arm {
+    public static final int ARM_PIVOT = 67;
+    public static final CANBus CANBUS = new CANBus();
+
+    private Arm() {}
   }
 
   public static final class LEDs {
