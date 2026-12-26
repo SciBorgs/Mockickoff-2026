@@ -4,6 +4,10 @@ import static edu.wpi.first.units.Units.*;
 import static org.sciborgs1155.robot.Ports.Intake.INTAKE_MOTOR;
 import static org.sciborgs1155.robot.slapdown.SlapdownConstants.*;
 
+import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.signals.InvertedValue;
+import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
@@ -14,27 +18,26 @@ import com.revrobotics.spark.config.SparkFlexConfig;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
 import org.sciborgs1155.lib.FaultLogger;
+import org.sciborgs1155.lib.TalonUtils;
 
 public class RealSlapdown implements SlapdownIO {
 
-  private final SparkFlex slapdownMotor;
-  private final SparkFlexConfig config;
-  private final RelativeEncoder encoder;
+  private final TalonFX slapdownMotor;
+  private final TalonFXConfiguration config;
 
   /** Constructs RealSlapdown, instantiates and applies config using Constants file */
   public RealSlapdown() {
-    slapdownMotor = new SparkFlex(INTAKE_MOTOR, MotorType.kBrushless);
+    slapdownMotor = new TalonFX(INTAKE_MOTOR);
 
-    encoder = slapdownMotor.getEncoder();
+    config = new TalonFXConfiguration();
 
-    config = new SparkFlexConfig();
+    config.CurrentLimits.StatorCurrentLimit = (int) STATOR_LIMIT.in(Amps);
+    config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
+    config.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive; // Idk if it's inverted or not
 
-    config.inverted(true); // will delete this if motor doen't need to be inverted (look at CAD)
-    config.smartCurrentLimit((int) STATOR_LIMIT.in(Amps));
-    config.idleMode(IdleMode.kBrake);
+    slapdownMotor.getConfigurator().apply(config);
 
-    slapdownMotor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-
+    TalonUtils.addMotor(slapdownMotor);
     FaultLogger.register(slapdownMotor);
   }
 
@@ -51,7 +54,7 @@ public class RealSlapdown implements SlapdownIO {
   @Override
   public Angle getPosition() {
     double position =
-        encoder.getPosition()
+        slapdownMotor.getPosition().getValueAsDouble()
             / GEARING; // gear ratio to covert motor rotations to physical rotations
     return Radians.of(position * 2 * Math.PI);
   }
@@ -62,7 +65,7 @@ public class RealSlapdown implements SlapdownIO {
    */
   @Override
   public AngularVelocity getVelocity() {
-    return RadiansPerSecond.of(encoder.getVelocity() / GEARING * 2 * Math.PI / 60.0);
+    return RadiansPerSecond.of(slapdownMotor.getVelocity().getValueAsDouble() / GEARING * 2 * Math.PI);
   }
 
   /**
