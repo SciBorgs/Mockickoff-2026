@@ -27,6 +27,10 @@
       "/SmartDashboard/Drive Field": "Field2d",
       "/SmartDashboard/PathPlanner": "Alerts",
       "/SmartDashboard/PhotonAlerts": "Alerts",
+      "/SmartDashboard/Robot/shooter/shooter dynamic backward": "Command",
+      "/SmartDashboard/Robot/shooter/shooter dynamic forward": "Command",
+      "/SmartDashboard/Robot/shooter/shooter quasistatic backward": "Command",
+      "/SmartDashboard/Robot/shooter/shooter quasistatic forward": "Command",
       "/SmartDashboard/Scheduler": "Scheduler",
       "/SmartDashboard/VisionSystemSim-main/Sim Field": "Field2d",
       "/SmartDashboard/drive dynamic backward": "Command",
@@ -47,7 +51,8 @@
       "/SmartDashboard/turn quasistatic forward": "Command",
       "Robot/autos": "String Chooser",
       "Robot/drive/rotationController": "PIDController",
-      "Robot/drive/translationController": "ProfiledPIDController"
+      "Robot/drive/translationController": "ProfiledPIDController",
+      "Robot/shooter/controller": "ProfiledPIDController"
     },
     "windows": {
       "/Robot/drive/field2d": {
